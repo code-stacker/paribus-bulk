@@ -1,0 +1,23 @@
+services:
+  hospital-bulk-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: hospital-bulk-processor:local
+    container_name: hospital-bulk-processor
+    ports:
+      - "${APP_PORT:-8000}:8000"
+    environment:
+      HOSPITAL_DIRECTORY_API_URL: ${HOSPITAL_DIRECTORY_API_URL:-https://hospital-directory.onrender.com}
+    init: true
+    restart: unless-stopped
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3)"
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s

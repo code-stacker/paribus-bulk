@@ -27,6 +27,14 @@ pip install -r requirements.txt
 uvicorn app:app --reload
 ```
 
+## Run with Docker Compose
+Requirements: Docker Engine and the Docker Compose plugin.
+
+Build the image and start the API:
+```bash
+docker compose up --build -d
+```
+
 The service listens on `http://127.0.0.1:8000`. Swagger UI is at `/docs`.
 
 Set `HOSPITAL_DIRECTORY_API_URL` to override the upstream API root. The default is `https://hospital-directory.onrender.com`.
